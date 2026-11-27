@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ROWA | Administración</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <main class="admin-shell">
+
+    <header class="admin-header">
+      <a class="admin-brand" href="index.html" aria-label="ROWA, administración del catálogo">
+        <span id="adminBrandFallback" class="brand-mark" aria-hidden="true">ROWA</span>
+        <img id="adminBrandLogo" class="admin-brand-logo hidden" alt="">
+        <span class="brand-copy">
+          <strong>Administración</strong>
+          <small>Gestión del catálogo</small>
+        </span>
+      </a>
+      <a class="back-link" href="index.html">← Ver catálogo</a>
+    </header>
+
+    <section id="loginView" class="login-wrap">
+      <form id="loginForm" class="panel login-panel" aria-labelledby="loginTitle">
+        <div class="eyebrow">ÁREA PRIVADA</div>
+        <h1 id="loginTitle">Ingresar al administrador</h1>
+        <p class="muted">Accedé con tu correo y contraseña para gestionar el catálogo.</p>
+
+        <label for="loginEmail">Correo electrónico</label>
+        <input
+          id="loginEmail"
+          name="email"
+          type="email"
+          autocomplete="username"
+          inputmode="email"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        >
+
+        <label for="loginPassword">Contraseña</label>
+        <div class="password-field">
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            id="togglePassword"
+            class="password-toggle"
+            type="button"
+            aria-label="Mostrar contraseña"
+          >Mostrar</button>
+        </div>
+
+        <button class="btn btn-primary full" type="submit">
+          Ingresar
+        </button>
+
+        <p id="loginMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">PANEL DE CONTROL</div>
+          <h1>Productos</h1>
+          <p class="muted"></p>
+        </div>
+        <button id="logoutButton" class="btn btn-light">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span>Productos cargados</span>
+          <strong id="totalProducts">—</strong>
+        </div>
+        <div class="stat-card">
+          <span>Visibles en catálogo</span>
+          <strong id="activeProducts">—</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="adminSearch" type="search" placeholder="Buscar producto...">
+        <button id="newProductButton" class="btn btn-primary">
+          + Nuevo producto
+        </button>
+      </div>
+
+      <p id="adminMessage" class="message"></p>
+
+      <div class="panel table-panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Presión</th>
+                <th scope="col">Caudal</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Visibilidad</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <tr>
+                <td colspan="7">Cargando productos...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="productDialog" class="dialog hidden">
+
+    <div class="dialog-backdrop" data-close-dialog></div>
+
+    <form id="productForm" class="dialog-card">
+
+      <h2 id="dialogTitle">Nuevo producto</h2>
+
+      <input id="productId" type="hidden">
+
+      <label>Nombre del producto *</label>
+      <input id="productName" required>
+
+      <label>Categoría *</label>
+      <input id="productCategory" required>
+
+      <label>Familia / línea</label>
+      <input id="productFamily">
+
+      <label for="productStock">Disponibilidad *</label>
+      <select id="productStock" required>
+        <option value="">Seleccionar disponibilidad...</option>
+        <option value="in_stock">En stock</option>
+        <option value="out_of_stock">Sin stock</option>
+      </select>
+      <input id="productPage" type="hidden">
+
+      <label>Presión máxima</label>
+      <input id="productPressure">
+
+      <label>Caudal máximo</label>
+      <input id="productFlow">
+
+      <label for="productHomes">Hogares / baños</label>
+      <input id="productHomes">
+
+      <label for="productComfort">Nivel de confort</label>
+      <input id="productComfort">
+
+      <label>Conexiones</label>
+      <input id="productConnection">
+
+      <label for="productSource">Fuente / aplicación</label>
+      <input id="productSource">
+
+      <label for="productPosition">Orden de aparición</label>
+      <input id="productPosition" type="number" value="0">
+
+      <label>Descripción</label>
+      <textarea id="productDescription"></textarea>
+
+<label>Imagen del producto</label>
+
+<div class="image-upload">
+  <input
+    id="productImageFile"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+  >
+
+  <small>JPG, PNG o WEBP. Máximo 5 MB.</small>
+
+  <div id="imagePreviewContainer" class="image-preview-container hidden">
+    <img id="imagePreview" alt="Vista previa del producto">
+  </div>
+
+  <label for="productImage">O pegá una URL de imagen</label>
+  <input
+    id="productImage"
+    type="text"
+    placeholder="https://... o assets/imagen.webp"
+  >
+</div>
+<div class="visibility-control">
+  <label for="productActive">
+    <input id="productActive" type="checkbox" checked>
+    <span>Mostrar producto en el catálogo público</span>
+  </label>
+  <small>Activado: el producto será visible. Desactivado: quedará oculto para los visitantes.</small>
+</div>
+
+      <details>
+        <summary>Datos técnicos adicionales</summary>
+        <textarea id="productSpecs" rows="5">{}</textarea>
+      </details>
+
+      <p id="formMessage" class="message"></p>
+
+      <button type="button" class="btn btn-light" data-close-dialog>
+        Cancelar
+      </button>
+
+      <button id="saveProductButton" class="btn btn-primary" type="submit">
+        Guardar producto
+      </button>
+
+    </form>
+  </div>
+
+  <button id="adminBackTop" class="admin-back-top" type="button"
+    aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>
